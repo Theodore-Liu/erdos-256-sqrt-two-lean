@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 256: f(n) > √(2n) (Erdős and Szekeres 1959)"
+  description: >-
+    Erdős Problem 256 concerns f(n), the least possible maximum on the unit circle of
+    |∏ (1 - z^{a_i})| over positive integers a_1 ≤ ... ≤ a_n. This formalization proves the
+    lower bound f(n) > √(2n) of Erdős and Szekeres (1959). The statement is a verbatim copy of
+    erdos_256.variants.sqrt_two_mul_lt_f in formal-conjectures.
+  authors:
+    - "Jingze Liu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Jingze Liu"
+
+repository:
+  role: "substantive-development"
+
+classification:
+  arxiv: ["math.NT", "math.CV"]
+  msc2020: ["11C08", "30C10"]
+
+sources:
+  - title: "On the product ∏(1 - z^{a_k})"
+    authors:
+      - "P. Erdős"
+      - "G. Szekeres"
+    id: "Acad. Serbe Sci. Publ. Inst. Math. 13 (1959), 29-34"
+    type: "article"
+    location: "Acad. Serbe Sci. Publ. Inst. Math. 13 (1959), 29-34"
+    relationship: "formalizes"
+    note: >-
+      The result f(n) > √(2n). The Lean proof shows s² ≥ 2n + 1/n for every nonzero integer
+      polynomial P with P(0) ≠ 0, (X - 1)^n dividing P and |P| ≤ s on the unit circle, from a
+      coefficient ℓ¹ bound and Parseval, and applies it to ∏ (1 - X^{a_i}).
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #256"
+    authors:
+      - "T. F. Bloom"
+    id: "https://www.erdosproblems.com/256"
+    type: "web post"
+    relationship: "background"
+    note: "Problem statement and history."
+    author_endorsement: "n/a"
+  - title: "formal-conjectures: FormalConjectures/ErdosProblems/256.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/f7c94ead8e854bbbda427bf4d1238d3a6074a66a/FormalConjectures/ErdosProblems/256.lean"
+    type: "formalization"
+    relationship: "other"
+    note: >-
+      Source of the formal statement and definitions, copied verbatim into Challenge.lean, and
+      of five lemmas copied into FCApi.lean (Apache-2.0). At this commit
+      erdos_256.variants.sqrt_two_mul_lt_f is stated with sorry.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000013&version=1"
+    relationship: "independent"
+    note: >-
+      Lean proofs of the upper bounds erdos_256.variants.belov_konyagin and odlyzko of the same
+      file; they do not imply this lower bound. No code is shared.
+
+status:
+  scope: >-
+    Proves exactly the formal-conjectures statement erdos_256.variants.sqrt_two_mul_lt_f at the
+    pinned commit. The other statements of the file are not part of this repository. We found
+    no earlier Lean proof of this variant (Palomar registry,
+    formal-conjectures pull requests and issues, GitHub code search, checked 2026-12-23); GitHub
+    code search does not index every repository, so this is what was checked, not a proof of
+    priority.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agents (Claude Opus 5.5) wrote all Lean code in this repository.
+        A deterministic gate script accepted each proof file only if `lake env lean`
+        returned 0 against formal-conjectures commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a, the file contained no sorry,
+        admit, native_decide, axiom or meta-programming, `#print axioms` was a subset of
+        propext, Classical.choice and Quot.sound, and
+        `example : type_of% <formal-conjectures statement> := <our proof>` elaborated.
+        An orchestrating Claude Code session re-ran the gate independently.
+      cost:
+        wall_time: "under one day of agent sessions (2026-12-23)"
+        spend_usd: "subscription-based (Claude Max); not tracked per project"
+        hardware: "local machine (WSL2 on Windows, CPU only)"
+      prompting_notes: >-
+        An agent was given the formal-conjectures statement and asked for a proof that passes the gate.
+  spend_usd: "subscription-based (Claude Max); not tracked per project"
+  notes: >-
+    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of the statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); the author reviewed the proof repository and the verification results but did not audit the statements line by line by hand. No human wrote Lean code. The informal argument is not ours.
+
+fidelity:
+  divergences: >-
+    None known. The definitions and statement in Challenge.lean are verbatim copies of
+    formal-conjectures at commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a; scripts/check_defs_text.py
+    checks this character for character, and scripts/check_upstream.py compiles the proof
+    against that commit and checks the statement with type_of%.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Jingze Liu (submitter; statement machine-checked against formal-conjectures, not separately audited by hand)"
+  notes: >-
+    Mechanical: lake build, Comparator, and the formal-conjectures statement match. The
+    mathematical argument was not reviewed by an independent human expert.
+
+alignment:
+  namespace: "Erdos256"
+  statements:
+    - source: "Erdős and Szekeres 1959 (formal-conjectures erdos_256.variants.sqrt_two_mul_lt_f)"
+      lean: "Erdos256.erdos_256.variants.sqrt_two_mul_lt_f"
+      module: "Solution"
+      status: "proved"
+      note: "f(n) > √(2n) for n ≥ 1."
+
+acknowledgements: >-
+  Mathlib; formal-conjectures (statement, definitions and five lemmas, Apache-2.0); Lean's
+  Comparator; P. Erdős and G. Szekeres for the mathematics.

@@ -1,0 +1,27 @@
+{
+  "upstream": "https://github.com/google-deepmind/formal-conjectures",
+  "commit": "f7c94ead8e854bbbda427bf4d1238d3a6074a66a",
+  "lib": "Erdos256SqrtTwoLean",
+  "defs_module": "Erdos256SqrtTwoLean.Defs",
+  "defs_upstream_files": [
+    "FormalConjectures/ErdosProblems/256.lean"
+  ],
+  "statement": {
+    "name": "erdos_256.variants.sqrt_two_mul_lt_f",
+    "file": "FormalConjectures/ErdosProblems/256.lean"
+  },
+  "upstream_module": "FormalConjectures.ErdosProblems.«256»",
+  "drop_imports": [
+    "Erdos256SqrtTwoLean.FCApi"
+  ],
+  "modules": [
+    "Basic"
+  ],
+  "append": [
+    "example : type_of% @Erdos256.erdos_256.variants.sqrt_two_mul_lt_f := @Erdos256.erdos_256.variants.sqrt_two_mul_lt_f'",
+    "#print axioms Erdos256.erdos_256.variants.sqrt_two_mul_lt_f'"
+  ],
+  "axioms_of": [
+    "Erdos256.erdos_256.variants.sqrt_two_mul_lt_f'"
+  ]
+}

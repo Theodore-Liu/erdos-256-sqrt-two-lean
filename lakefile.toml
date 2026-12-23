@@ -1,0 +1,19 @@
+name = "Erdos256SqrtTwoLean"
+version = "0.1.0"
+defaultTargets = ["Erdos256SqrtTwoLean", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Erdos256SqrtTwoLean"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
