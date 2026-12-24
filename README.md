@@ -14,9 +14,17 @@ A Lean 4 proof of `Erdos256.erdos_256.variants.sqrt_two_mul_lt_f` from
 `|∏ᵢ (1 - z^{aᵢ})|` on the unit circle. So the theorem says that this maximum always exceeds
 `√(2n)`.
 
-**Source of the mathematics.** The result is due to P. Erdős and G. Szekeres, *On the product
-∏(1 - z^{a_k})*, Acad. Serbe Sci. Publ. Inst. Math. 13 (1959), 29-34. The mathematics is not
-ours; this repository contributes the Lean proof. The Lean proof shows `s² ≥ 2n + 1/n` for every
+**Source of the mathematics.** The bound is stated by P. Erdős and G. Szekeres, *On the product
+∏(1 - z^{a_k})*, Acad. Serbe Sci. Publ. Inst. Math. 13 (1959), 29-34. C. Billsborough, M. Freedman,
+S. Hart, G. Kowalsky, D. S. Lubinsky, A. Pomeranz and A. Sammel, *On lower bounds for
+Erdős-Szekeres products*, Proc. Amer. Math. Soc. 149 (2021), 4233-4246
+([doi:10.1090/proc/15503](https://doi.org/10.1090/proc/15503)), point out a gap in the 1959
+argument and prove `f(n) ≥ √(2n)` with the O'Hara-Rodriguez inequality. Q. Tang, *An improved
+lower bound for Erdős-Szekeres products*, Proc. Amer. Math. Soc. 154 (2026), 3381-3388
+([doi:10.1090/proc/17668](https://doi.org/10.1090/proc/17668), arXiv:2509.14182), proves
+`f(n) ≥ 2√n`, which implies this bound; the coefficient `ℓ¹` bound used below is the remark after
+his Theorem 3.2. The mathematics is not ours; this repository contributes the Lean proof. The
+Lean proof shows `s² ≥ 2n + 1/n` for every
 nonzero `P ∈ ℤ[X]` with `P(0) ≠ 0`, `(X - 1)ⁿ ∣ P` and `|P| ≤ s` on the unit circle
 (`core_bound`), and applies it to `P = ∏ᵢ (1 - X^{aᵢ})`. The ingredients: such a `P` has
 coefficient `ℓ¹`-norm at least `2n` (`two_mul_le_sum_abs`, from the moment conditions and
@@ -31,11 +39,21 @@ We found no earlier Lean proof of `erdos_256.variants.sqrt_two_mul_lt_f`. At the
 formal-conjectures states it with `sorry`. We checked the Palomar registry, formal-conjectures
 pull requests and issues, and a GitHub code search (2026-12-23) for `erdos_256`, `Erdos256` and
 `sqrt_two_mul_lt_f`. Other statements of the same file have Lean proofs: Palomar
-`PALOMAR-2026-12-21-000013` (`belov_konyagin`, `odlyzko`) and `PALOMAR-2026-12-21-000081`
-(`log_fStar_isBigO_sqrt`); these are upper bounds and do not imply this lower bound.
+`PALOMAR-2026-12-21-000013` (`belov_konyagin`, `odlyzko`). `PALOMAR-2026-12-21-000081` proves a
+bound on the file's `fStar` (`Erdos256.log_fStar_isBigO_sqrt`, not a formal-conjectures
+declaration). These are upper bounds and do not imply this lower bound.
 [rjwalters/lean-genius](https://github.com/rjwalters/lean-genius) states this bound as an axiom.
 GitHub code search does not index every repository, so this is what we checked, not a proof of
 priority.
+
+Later Lean work (2026-12-24, after this repository's proof commit of 2026-12-23):
+[GurdjieffTrader/lean-aportes](https://github.com/GurdjieffTrader/lean-aportes)
+[`LeanAportes/ErdosSzekeresLower`](https://github.com/GurdjieffTrader/lean-aportes/tree/1e3503dab5a218e521d22b00ea4d7c7fbfb765ad/LeanAportes/ErdosSzekeresLower)
+(commit `ed7cc360`) proves `erdos_256.variants.sqrt_two_mul_lt_f`, with `f(n) ≥ √(2n + 1/(2n))`
+on the way, from Tang's Theorem 3.2 and Parseval; and
+[`LeanAportes/ErdosSzekeresTang`](https://github.com/GurdjieffTrader/lean-aportes/tree/1e3503dab5a218e521d22b00ea4d7c7fbfb765ad/LeanAportes/ErdosSzekeresTang)
+(commit `7db66706`) proves Tang's `f(n) ≥ 2√n` (`Erdos256.two_mul_sqrt_le_f`), which implies this
+variant. No code is shared.
 
 ## Layout
 
@@ -86,8 +104,8 @@ See `VERIFICATION.md` (axioms: `propext`, `Classical.choice`, `Quot.sound` only)
 
 All Lean code in this repository was written by Claude Opus 5.5 agents in Claude Code. A
 deterministic gate (compile, forbidden-token scan, `#print axioms`, statement match against
-formal-conjectures) accepted each file; no model judged its own output. Agreement between the
-formal and informal statements was checked mechanically; the author reviewed the proof repository
+formal-conjectures) accepted each file; no model judged its own output. Agreement of the
+statement with formal-conjectures was checked mechanically; the author reviewed the proof repository
 and the verification results but did not audit the statements line by line by hand. Jingze Liu is
 responsible for this repository. Details are in `formalization.yaml`.
 

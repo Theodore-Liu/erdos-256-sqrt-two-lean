@@ -31,9 +31,38 @@ sources:
     location: "Acad. Serbe Sci. Publ. Inst. Math. 13 (1959), 29-34"
     relationship: "formalizes"
     note: >-
-      The result f(n) > √(2n). The Lean proof shows s² ≥ 2n + 1/n for every nonzero integer
+      Statement of the bound f(n) > √(2n). The Lean proof shows s² ≥ 2n + 1/n for every nonzero integer
       polynomial P with P(0) ≠ 0, (X - 1)^n dividing P and |P| ≤ s on the unit circle, from a
       coefficient ℓ¹ bound and Parseval, and applies it to ∏ (1 - X^{a_i}).
+    author_endorsement: "n/a"
+  - title: "On lower bounds for Erdős-Szekeres products"
+    authors:
+      - "C. Billsborough"
+      - "M. Freedman"
+      - "S. Hart"
+      - "G. Kowalsky"
+      - "D. S. Lubinsky"
+      - "A. Pomeranz"
+      - "A. Sammel"
+    id: "https://doi.org/10.1090/proc/15503"
+    type: "article"
+    location: "Proc. Amer. Math. Soc. 149 (2021), 4233-4246"
+    relationship: "background"
+    note: >-
+      Points out a gap in the 1959 argument and proves f(n) ≥ √(2n) with the O'Hara-Rodriguez
+      inequality, which the proof here does not use.
+    author_endorsement: "n/a"
+  - title: "An improved lower bound for Erdős-Szekeres products"
+    authors:
+      - "Q. Tang"
+    id: "https://doi.org/10.1090/proc/17668"
+    type: "article"
+    location: "Proc. Amer. Math. Soc. 154 (2026), 3381-3388; arXiv:2509.14182"
+    relationship: "background"
+    note: >-
+      Proves f(n) ≥ 2√n, which implies the bound proved here. The coefficient ℓ¹ bound used in
+      the Lean proof (a nonzero integer polynomial divisible by (1 - z)^n has coefficient
+      ℓ¹-norm at least 2n) is the remark after Theorem 3.2.
     author_endorsement: "n/a"
   - title: "Erdős Problem #256"
     authors:
@@ -62,6 +91,17 @@ related_formalizations:
     note: >-
       Lean proofs of the upper bounds erdos_256.variants.belov_konyagin and odlyzko of the same
       file; they do not imply this lower bound. No code is shared.
+  - id: "https://github.com/GurdjieffTrader/lean-aportes/tree/1e3503dab5a218e521d22b00ea4d7c7fbfb765ad/LeanAportes/ErdosSzekeresLower"
+    relationship: "independent"
+    note: >-
+      Later Lean proof (commit ed7cc360, 2026-12-24) of erdos_256.variants.sqrt_two_mul_lt_f,
+      with f(n) ≥ √(2n + 1/(2n)) on the way, from Tang's Theorem 3.2 and Parseval. No code is
+      shared.
+  - id: "https://github.com/GurdjieffTrader/lean-aportes/tree/1e3503dab5a218e521d22b00ea4d7c7fbfb765ad/LeanAportes/ErdosSzekeresTang"
+    relationship: "independent"
+    note: >-
+      Later Lean proof (commit 7db66706, 2026-12-24) of Tang's f(n) ≥ 2√n
+      (Erdos256.two_mul_sqrt_le_f), which implies this variant. No code is shared.
 
 status:
   scope: >-
