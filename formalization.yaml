@@ -58,11 +58,12 @@ sources:
     id: "https://doi.org/10.1090/proc/17668"
     type: "article"
     location: "Proc. Amer. Math. Soc. 154 (2026), 3381-3388; arXiv:2509.14182"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
-      Proves f(n) ≥ 2√n, which implies the bound proved here. The coefficient ℓ¹ bound used in
-      the Lean proof (a nonzero integer polynomial divisible by (1 - z)^n has coefficient
-      ℓ¹-norm at least 2n) is the remark after Theorem 3.2.
+      The Lean proof uses the coefficient ℓ¹ bound of the remark after Theorem 3.2 (a nonzero
+      integer polynomial divisible by (1 - z)^n has coefficient ℓ¹-norm at least 2n), proved in
+      Lean as two_mul_le_sum_abs. The paper's main result, f(n) ≥ 2√n, implies the bound proved
+      here but is not formalized here.
     author_endorsement: "n/a"
   - title: "Erdős Problem #256"
     authors:
@@ -86,6 +87,16 @@ sources:
     author_endorsement: "not-contacted"
 
 related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/f7c94ead8e854bbbda427bf4d1238d3a6074a66a"
+    relationship: "builds-on"
+    note: >-
+      The pinned formal-conjectures checkout (commit f7c94ead8e854bbbda427bf4d1238d3a6074a66a),
+      file FormalConjectures/ErdosProblems/256.lean. Copied from it verbatim (Apache-2.0): the
+      statement erdos_256.variants.sqrt_two_mul_lt_f (Challenge.lean; stated there with sorry),
+      the definitions supNorm, f and prodPoly (Challenge.lean and Erdos256SqrtTwoLean/Defs.lean),
+      and five lemmas, prodPoly_ne_zero, pow_X_sub_one_dvd_prodPoly, norm_prod_le_two_pow,
+      bddAbove_image and const_one_mem_fSet (Erdos256SqrtTwoLean/FCApi.lean, without their
+      category attributes). scripts/check_upstream.py compiles the proof against this commit.
   - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000013&version=1"
     relationship: "independent"
     note: >-

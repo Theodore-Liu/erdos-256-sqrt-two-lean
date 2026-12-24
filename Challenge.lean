@@ -11,7 +11,8 @@ public import Mathlib
 
 The definitions below are verbatim copies of the formal-conjectures definitions used by
 `FormalConjectures/ErdosProblems/256.lean` at commit `f7c94ead8e854bbbda427bf4d1238d3a6074a66a`,
-and the theorem statement is a verbatim copy of `erdos_256.variants.sqrt_two_mul_lt_f` there.
+and the theorem statement is a verbatim copy of `erdos_256.variants.sqrt_two_mul_lt_f` there
+(its docstring is ours).
 Reference: <https://www.erdosproblems.com/256>.
 -/
 
@@ -47,7 +48,9 @@ noncomputable def f (n : ℕ) : ℝ :=
 noncomputable def prodPoly {n : ℕ} (a : Fin n → ℕ) : ℤ[X] := ∏ i, (1 - X ^ a i)
 
 /--
-Erdős and Szekeres [ErSz59] proved that $f(n) > \sqrt{2n}$.
+Erdős and Szekeres [ErSz59] stated that $f(n) > \sqrt{2n}$. Billsborough, Freedman, Hart,
+Kowalsky, Lubinsky, Pomeranz and Sammel (Proc. Amer. Math. Soc. 149 (2021), 4233-4246,
+doi:10.1090/proc/15503) report a gap in their argument.
 -/
 theorem erdos_256.variants.sqrt_two_mul_lt_f (n : ℕ) (hn : 0 < n) :
     √(2 * (n : ℝ)) < f n := by
