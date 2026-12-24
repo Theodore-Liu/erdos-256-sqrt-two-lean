@@ -136,7 +136,7 @@ automation:
         An agent was given the formal-conjectures statement and asked for a proof that passes the gate.
   spend_usd: "subscription-based (Claude Max); not tracked per project"
   notes: >-
-    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of the statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); the author reviewed the proof repository and the verification results but did not audit the statements line by line by hand. No human wrote Lean code. The informal argument is not ours.
+    Human role: Jingze Liu chose to submit and is responsible for the submission. Agreement of the statement with formal-conjectures is machine-checked (`example : type_of% <upstream declaration> := <ours>` against the pinned commit); no human reviewed the proof or audited the statement by hand. No human wrote Lean code. The informal argument is not ours.
 
 fidelity:
   divergences: >-
@@ -147,8 +147,7 @@ fidelity:
 
 review:
   status: "agent-reviewed"
-  reviewers:
-    - "Jingze Liu (submitter; statement machine-checked against formal-conjectures, not separately audited by hand)"
+  reviewers: []
   notes: >-
     Mechanical: lake build, Comparator, and the formal-conjectures statement match. The
     mathematical argument was not reviewed by an independent human expert.
