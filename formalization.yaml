@@ -174,4 +174,5 @@ alignment:
 
 acknowledgements: >-
   Mathlib; formal-conjectures (statement, definitions and five lemmas, Apache-2.0); Lean's
-  Comparator; P. Erdős and G. Szekeres for the mathematics.
+  Comparator; P. Erdős and G. Szekeres for the problem and the bound; Q. Tang for the
+  coefficient ℓ¹ bound (remark after his Theorem 3.2) used in the proof.
